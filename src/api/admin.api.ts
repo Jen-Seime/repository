@@ -1,6 +1,9 @@
 import api from './axios';
 import type {
   AdminQueryParams,
+  AiSettings,
+  AiSettingsInput,
+  AiTestResult,
   CreateAdminPayload,
   CreateMahasiswaPayload,
   Kategori,
@@ -285,6 +288,35 @@ export const adminApi = {
     skripsiId: number | string
   ): Promise<{ message: string }> => {
     const response = await api.post<{ message: string }>(`/embeddings/${skripsiId}`);
+    return response.data;
+  },
+
+  /**
+   * GET /api/settings
+   */
+  getAiSettings: async (): Promise<AiSettings | null> => {
+    const response = await api.get<AiSettings | { data: AiSettings | null } | null>('/settings');
+    const resData = response.data;
+    if (!resData) return null;
+    if (typeof resData === 'object' && 'data' in resData) {
+      return (resData as { data: AiSettings | null }).data;
+    }
+    return resData as AiSettings;
+  },
+
+  /**
+   * PUT /api/settings
+   */
+  updateAiSettings: async (payload: AiSettingsInput): Promise<AiSettings | { message: string }> => {
+    const response = await api.put<AiSettings | { message: string }>('/settings', payload);
+    return response.data;
+  },
+
+  /**
+   * POST /api/settings/test
+   */
+  testAiConnection: async (): Promise<AiTestResult> => {
+    const response = await api.post<AiTestResult>('/settings/test');
     return response.data;
   },
 };

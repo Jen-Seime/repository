@@ -20,6 +20,7 @@ import { SemanticSearchPage } from './pages/mahasiswa/SemanticSearchPage';
 import { ProfilePage } from './pages/shared/ProfilePage';
 import { RepositoryDetailPage } from './pages/shared/RepositoryDetailPage';
 import { RepositoryListPage } from './pages/shared/RepositoryListPage';
+import { AiSettingsPage } from './pages/superadmin/AiSettingsPage';
 import { KelolaAdminPage } from './pages/superadmin/KelolaAdminPage';
 
 export function App() {
@@ -177,6 +178,16 @@ export function App() {
               <RoleRoute allowedRoles={['super_admin']}>
                 <AppShell>
                   <KelolaAdminPage />
+                </AppShell>
+              </RoleRoute>
+            }
+          />
+          <Route
+            path="/admin/settings"
+            element={
+              <RoleRoute allowedRoles={['super_admin']}>
+                <AppShell>
+                  <AiSettingsPage />
                 </AppShell>
               </RoleRoute>
             }

@@ -3,6 +3,7 @@ import { NavLink } from '../../lib/router';
 import {
   Bookmark,
   BookOpen,
+  Cpu,
   Database,
   FileText,
   LayoutDashboard,
@@ -25,6 +26,7 @@ interface NavItem {
   icon: React.ComponentType<{ size?: number; className?: string }>;
   badge?: string;
   accent?: 'indigo' | 'violet';
+  end?: boolean;
 }
 
 export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
@@ -96,6 +98,15 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
       icon: UserCog,
       badge: 'Super',
       accent: 'violet',
+      end: true,
+    },
+    {
+      to: '/admin/settings',
+      label: 'Pengaturan AI',
+      icon: Cpu,
+      badge: 'AI',
+      accent: 'violet',
+      end: true,
     },
   ];
 
@@ -194,6 +205,7 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
             <NavLink
               key={item.to}
               to={item.to}
+              end={item.end}
               onClick={onCloseMobile}
               className={({ isActive }) =>
                 `group flex items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-all ${

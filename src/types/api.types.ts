@@ -156,6 +156,28 @@ export interface SavedSkripsiItem {
   files?: SkripsiFile[];
 }
 
+export interface AiSettings {
+  has_api_key: boolean;
+  base_url: string;
+  text_model: string;
+  embedding_model: string;
+  embedding_dimensions?: number | null;
+}
+
+export interface AiSettingsInput {
+  base_url: string;
+  api_key?: string;
+  text_model: string;
+  embedding_model: string;
+  embedding_dimensions?: number | null;
+}
+
+export interface AiTestResult {
+  ok: boolean;
+  reply?: string;
+  message?: string;
+}
+
 export interface StatistikData {
   total_skripsi: number;
   total_mahasiswa: number;
